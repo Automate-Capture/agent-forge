@@ -1,30 +1,25 @@
+# AgentForge
+
+AgentForge is a teaching example of the observe, think, act loop: about 200 lines of dependency-free Python in which a fixed-rule agent collects items on a 5x5 grid.
+
+> **Status:** an experimental implementation from the Research Radar pipeline, run from source. There is no language model and no learning in it, and nothing here has been measured beyond the 22 unit tests in `test_agent.py`. Published code alone does not establish independent reproduction or production readiness.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Docs](https://img.shields.io/badge/docs-mkdocs-informational.svg)](https://automate-capture.github.io/agent-forge/)
+
 <p align="center">
-  <img src="assets/hero.jpg" alt="AgentForge" width="900">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/loop-dark.svg">
+    <img src="docs/assets/figures/loop-light.svg" alt="The loop in AgentForge: SimpleGridWorld gives its state to ReasoningAgent, which observes it, thinks by choosing a move toward the nearest item, and acts by calling the environment. Run from the middle of a 5 by 5 grid, the first six steps are left, left, collect, up, up, collect, which leaves three items of five." width="780">
+  </picture>
 </p>
 
-<h1 align="center">AgentForge</h1>
+An agent, in the textbook sense, repeats three steps: it *observes* the state of its world, *thinks* about what to do, and *acts* on the world. AgentForge writes that loop out in two small classes so each step can be read and changed. `SimpleGridWorld` is the world: a 5x5 grid with items at fixed cells. `ReasoningAgent` is the agent: its `think()` is a fixed rule (collect if standing on an item, otherwise step toward the nearest one), not a learned or language-model policy. It is meant for readers who want a concrete starting point before moving to larger agent frameworks.
 
-<p align="center">
-  <strong>Build minimal, ground-up intelligent agent reasoning loops in Python.</strong>
-</p>
+## Try it
 
-<p align="center">
-  <a href="https://github.com/Automate-Capture/agent-forge"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License"></a>
-  <a href="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python Version"></a>
-  <a href="https://github.com/Automate-Capture/agent-forge"><img src="https://img.shields.io/badge/Tests-22-green.svg" alt="Tests"></a>
-</p>
-
----
-
-AgentForge provides a minimal, pedagogical framework for constructing intelligent agents from first principles in Python. It is designed specifically to teach the core architectural components of agent-environment interaction, such as perception, decision-making, and action execution.
-
-This project serves as an excellent educational artifact for researchers and students looking to understand the fundamental loop of reinforcement learning and autonomous systems without the overhead of large, complex libraries.
-
----
-
-## Quick Start
-
-Requires Python 3.10+. No external dependencies.
+Needs Python 3.10 or later and nothing else. The code is plain modules (`agent.py`, `environment.py`, `main.py`) in the repository root, not an installable package, so run it from a clone:
 
 ```bash
 git clone https://github.com/Automate-Capture/agent-forge.git
@@ -32,98 +27,58 @@ cd agent-forge
 python main.py
 ```
 
+It prints the state and the chosen action for ten steps, then `Agent completed 10 steps successfully.` From the starting cell (2, 2) the actions are `left, left, collect, up, up, collect, right, right, right, right`, and 3 of the 5 items remain after step 10 (checked by running the code once).
+
+The same loop in your own code:
+
 ```python
 from agent import ReasoningAgent
 from environment import SimpleGridWorld
 
-# Initialize environment: 5x5 grid with 5 collectible items
 env = SimpleGridWorld(agent_pos=(2, 2), num_items=5)
-
-# Initialize the agent at center of grid
 agent = ReasoningAgent(start_position=(2, 2))
 
-# Run the think-act-observe loop
 for step in range(10):
-    state = env.get_state()       # Get grid state dict
-    agent.observe(state)          # Feed state to agent
-    action = agent.think()        # Agent decides next action
-    agent.act(action, env)        # Execute action in environment
+    agent.observe(env.get_state())
+    action = agent.think()
+    agent.act(action, env)
 
-print(f"Items remaining: {env.get_state()['items_remaining']}")
-print(f"Actions taken: {agent.action_history}")
+print(env.get_state()["items_remaining"])   # 3
+print(agent.action_history)
 ```
 
-## What Can You Do?
+## How it works
 
-### Think-Act-Observe Loop
-Implement the core cycle of an intelligent agent: observe the environment state, reason about the next action, and execute it.
+1. **Observe.** `env.get_state()` returns a dict with `agent_position`, `grid` (1 where an item is, 0 elsewhere), `items_remaining` and `step_count`. `agent.observe(state)` stores it.
+2. **Think.** `agent.think()` returns one of `"up"`, `"down"`, `"left"`, `"right"`, `"collect"` or `"wait"`. It collects if its own position holds an item; otherwise it finds the item with the smallest Manhattan distance (ties: topmost, then leftmost) and moves along rows first, then columns. With no items left it waits. The same observation always gives the same action.
+3. **Act.** `agent.act(action, env)` calls `env.step(action, position)`. The agent updates its own `position` only if the move was inside the grid, and appends the action to `action_history`. An unknown action raises `ValueError`.
 
-```python
-state = env.get_state()   # {"grid": [[...]], "items_remaining": 5, ...}
-agent.observe(state)      # Store observation in agent
-action = agent.think()    # Returns: "up", "down", "left", "right", "collect", or "wait"
-agent.act(action, env)    # Execute; position updates on valid moves
-```
+One thing to know when reading the code: the agent keeps its own position, and the environment is told the position on each call. `env.get_state()["agent_position"]` is therefore always the starting position and does not follow the agent.
 
-### Simple Grid World Simulation
-The `SimpleGridWorld` provides a 5x5 discrete grid where the agent navigates to collect items placed at fixed positions.
-
-```python
-env = SimpleGridWorld(agent_pos=(2, 2), num_items=3)
-state = env.get_state()
-# state["grid"]            -> 5x5 list (1 = item, 0 = empty)
-# state["items_remaining"] -> number of uncollected items
-# state["step_count"]      -> total steps taken
-```
-
-## Architecture
-
-AgentForge follows a classic Agent-Environment paradigm. The `ReasoningAgent` (in `agent.py`) is the decision-maker, responsible for processing observations and outputting actions. The `SimpleGridWorld` (in `environment.py`) acts as the world, maintaining the state, processing actions, and generating observations.
-
-The flow is strictly sequential: **Environment $\rightarrow$ Observe $\rightarrow$ Agent $\rightarrow$ Think $\rightarrow$ Action $\rightarrow$ Environment $\rightarrow$ Update State.**
-
-```mermaid
-graph TD
-    E[SimpleGridWorld] -- get_state → dict --> A[ReasoningAgent];
-    A -- observe(state) --> A;
-    A -- think() → action --> A;
-    A -- act(action, env) --> E;
-    E -- step(action, pos) → bool --> E;
-```
-
-## API Reference
+## Reference
 
 ### `ReasoningAgent` (`agent.py`)
-The core agent class responsible for decision-making.
 
-- `__init__(start_position=(2, 2))`: Initialize agent at given `(row, col)` grid position.
-- `observe(observation_dict: dict)`: Store an observation dict (from `env.get_state()`) in `self.observations`.
-- `think() -> str`: Decide next action based on stored observations. Returns one of `"up"`, `"down"`, `"left"`, `"right"`, `"collect"`, or `"wait"`. Deterministic: same observations always produce the same action.
-- `act(action: str, environment: SimpleGridWorld)`: Execute action in the environment. Updates `self.position` on successful directional moves. Raises `ValueError` for invalid actions. Appends every action to `self.action_history`.
+- `ReasoningAgent(start_position=(2, 2))`: places the agent at a `(row, col)` cell.
+- `observe(observation_dict)`: stores the dict from `env.get_state()` in `self.observations`.
+- `think() -> str`: the action chosen from the stored observation.
+- `act(action, environment)`: applies the action; fields `position` and `action_history`.
 
 ### `SimpleGridWorld` (`environment.py`)
-The environment class representing a 5x5 grid with collectible items.
 
-- `__init__(agent_pos: tuple[int, int] = (2, 2), num_items: int = 5)`: Initialize grid with items at fixed positions `(0,0), (0,4), (2,0), (4,0), (4,4)`.
-- `step(action: str, agent_pos: tuple[int, int]) -> bool`: Execute action at given position. Returns `True` on success, `False` on failure (out of bounds, no item to collect).
-- `get_state() -> dict`: Return `{"agent_position", "grid", "items_remaining", "step_count"}`.
-- `is_valid_position(pos: tuple[int, int]) -> bool`: Check if position is within 5x5 bounds.
+- `SimpleGridWorld(agent_pos=(2, 2), num_items=5)`: items are placed at `(0,0)`, `(0,4)`, `(2,0)`, `(4,0)`, `(4,4)` in that order, skipping the agent's cell, up to `num_items`.
+- `step(action, agent_pos) -> bool`: `True` if the action worked (in-bounds move, collect on an item, or wait), `False` otherwise. Each success adds one to `step_count`.
+- `get_state() -> dict`: described above.
+- `is_valid_position(pos) -> bool`: whether `pos` is inside the 5x5 grid.
 
-## Research Background
+### Tests
 
-This framework is inspired by foundational concepts in Artificial Intelligence, particularly the Agent-Environment interaction model popularized in classical AI texts and modern Reinforcement Learning literature (e.g., Sutton & Barto). It aims to provide a minimal, runnable implementation of this loop for educational purposes.
+`test_agent.py` holds 22 pytest tests (`pip install pytest`, then `pytest`).
 
-## Testing
+## Paper
 
-Tests are available in the project directory and cover basic state transitions and observation retrieval within the `SimpleGridWorld`.
+The repository includes a short paper by the project author, [`paper/AgentForge-Young2026.pdf`](paper/AgentForge-Young2026.pdf) (LaTeX source in `paper/main.tex`), describing this teaching framework. It is not a replication of an earlier published method, and the repository records no benchmark results. The [documentation site](https://automate-capture.github.io/agent-forge/) has more prose on the same code.
 
-## Contributing
+## Contributing and licence
 
-We welcome contributions! Please feel free to fork the repository, create a new branch, and submit a Pull Request. See the `CONTRIBUTING.md` for guidelines on coding standards and testing.
-
-## Citation
-
-This project is an educational implementation and does not directly cite specific external research papers, but it builds upon the foundational principles of AI Agents.
-
-## License
-MIT
+See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licence: [LICENSE](LICENSE).
