@@ -7,13 +7,13 @@ Thank you for your interest in contributing to AgentForge!
 ```bash
 git clone https://github.com/Automate-Capture/agent-forge.git
 cd agent-forge
-pip install -e ".[dev]"
+pip install pytest
 ```
 
 ## Running Tests
 
 ```bash
-pytest tests/
+pytest
 ```
 
 ## Code Style
@@ -28,7 +28,7 @@ pytest tests/
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/your-feature`)
 3. Make your changes with tests
-4. Run the test suite: `pytest tests/`
+4. Run the test suite: `pytest`
 5. Commit with a descriptive message
 6. Push and open a Pull Request
 

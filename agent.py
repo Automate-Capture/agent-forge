@@ -1,4 +1,4 @@
-"""ReasoningAgent: Implements the think-act-observe cycle for autonomous reasoning."""
+"""ReasoningAgent: a fixed-rule agent for the observe, think, act cycle."""
 
 
 class ReasoningAgent:

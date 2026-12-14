@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "agent-forge"
 version = "0.1.0"
-description = "Build minimal, ground-up intelligent agent reasoning loops in Python."
+description = "A teaching example of the observe, think, act loop: a fixed-rule agent collecting items on a 5x5 grid."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

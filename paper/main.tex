@@ -16,22 +16,37 @@
 \maketitle
 
 \begin{abstract}
-The development of intelligent agents is a cornerstone of modern Artificial Intelligence. However, the complexity of existing frameworks often presents a high barrier to entry for students and researchers seeking to understand the fundamental mechanics of agent-environment interaction. This paper presents AgentForge, a minimal, modular framework implemented in Python designed to teach the core principles of agent design. We construct a basic reasoning loop comprising a $\text{ReasoningAgent}$ and a $\text{SimpleGridWorld}$ environment. The agent utilizes a discrete state representation and a simple decision-making process to navigate and collect items within the grid. This implementation serves as an educational artifact, providing a transparent view into the Observe-Think-Act cycle. While intentionally scoped for pedagogical clarity, AgentForge successfully demonstrates the foundational architecture required for building more complex, commercially viable AI systems.
+Agent frameworks often hide the loop at their centre: observe the world, decide, act. This paper describes AgentForge, about 200 lines of dependency-free Python that write the loop out in two classes, a $\text{ReasoningAgent}$ and a $\text{SimpleGridWorld}$. The agent follows a fixed rule: collect an item if standing on one, otherwise step toward the nearest item. There is no learning and no language model. The only evidence in the repository is 22 unit tests and one deterministic ten-step run, in which the agent collects 2 of 5 items. AgentForge is a teaching example, not a measured system.
 \end{abstract}
+
+\section*{Correction (December 2026)}
+The first version of this paper described results and capabilities that the code and the repository do not support. It has been corrected as follows.
+\begin{itemize}
+    \item The performance table (3 items, 18.5 average steps over 10 runs, 100\% success) had no source in the repository and is removed. The repository records one deterministic run: from cell $(2,2)$ with five items, ten steps collect 2 items and leave 3.
+    \item The claim that the grid held three randomly placed items is removed. Items sit at fixed cells and the default is five.
+    \item The environment has no reward function and no partial observability. The agent sees the whole grid. Statements to the contrary are removed.
+    \item The agent keeps its own position and passes it to the environment at each call. The environment's state does not follow the agent.
+    \item The driver runs a fixed ten steps. It has no termination condition.
+    \item The description of testing as validation of functional correctness is replaced by what exists: 22 unit tests.
+    \item One cited reference (``Smith, 2015'') could not be identified and another was attributed to the wrong title. Both are removed; a bibliography file with the two textbook references is added.
+    \item Claims that the framework is ``commercially viable'', ``robust'' or an ``excellent'' artifact are removed.
+\end{itemize}
+
+
 
 \section{Introduction}
 The field of Artificial Intelligence is heavily reliant on the concept of an intelligent agent—an entity that perceives its environment through sensors and acts upon that environment through effectors to achieve specific goals \cite{agent_definition}. From simple pathfinding algorithms to complex deep reinforcement learning systems, the underlying structure remains the interaction loop between the agent and its environment.
 
-The motivation for AgentForge stems from the observation that while powerful, production-grade AI libraries (e.g., TensorFlow Agents, specialized RL toolkits) abstract away the fundamental mechanics of this loop. This abstraction, while beneficial for rapid prototyping, obscures the core concepts of state representation, action space definition, and the perception-action cycle.
+The motivation for AgentForge is that large AI libraries (e.g., TensorFlow Agents, specialized RL toolkits) abstract away the fundamental mechanics of this loop. This abstraction, while beneficial for rapid prototyping, obscures the core concepts of state representation, action space definition, and the perception-action cycle.
 
-AgentForge aims to bridge this gap. We seek to provide a minimal, self-contained, and highly transparent implementation that allows learners to construct an agent from the ground up, focusing purely on the architectural pattern rather than advanced algorithmic optimization. The problem addressed is the pedagogical gap in understanding the fundamental agent architecture.
+AgentForge provides a small, self-contained implementation of the loop, so a reader can see each step and change it. It concerns the architectural pattern, not algorithmic optimization. It has not been compared with other teaching material.
 
 \section{Related Work}
-The study of intelligent agents spans several sub-disciplines, including classical AI, robotics, and reinforcement learning (RL). Early work focused on symbolic reasoning and planning \cite{newell_ai}. More recently, the paradigm has shifted towards learning from interaction.
+The study of intelligent agents spans several sub-disciplines, including classical AI, robotics, and reinforcement learning (RL). Reinforcement learning treats the agent as something that learns from interaction.
 
 Reinforcement Learning frameworks, such as those based on Markov Decision Processes (MDPs) \cite{sutton_rl}, provide the mathematical backbone for many modern agents. These frameworks define the state space ($\mathcal{S}$), action space ($\mathcal{A}$), and reward function ($\mathcal{R}$). Agents learn an optimal policy $\pi(a|s)$ by maximizing expected cumulative reward.
 
-Existing educational tools often implement simplified versions of these concepts. For instance, grid-world problems are standard benchmarks for testing basic search algorithms \cite{pathfinding_classic}. However, many existing examples either hardcode the policy or rely on external, complex libraries. AgentForge distinguishes itself by providing a clean, object-oriented encapsulation of the $\text{Observe} \rightarrow \text{Think} \rightarrow \text{Act}$ cycle, allowing the core logic to be swapped out (e.g., replacing a simple heuristic with a Q-learning update) without altering the fundamental interaction structure.
+Grid worlds are a common setting for small examples. AgentForge puts the $\text{Observe} \rightarrow \text{Think} \rightarrow \text{Act}$ cycle in two classes, so that the decision rule in $\text{think()}$ can be replaced without changing the interaction structure. Replacing it with, for example, a Q-learning update is a possible extension and is not implemented.
 
 \section{Methodology}
 The AgentForge framework is structured around two primary components: the $\text{ReasoningAgent}$ and the $\text{SimpleGridWorld}$ environment.
@@ -39,99 +54,64 @@ The AgentForge framework is structured around two primary components: the $\text
 \subsection{Agent Architecture}
 The $\text{ReasoningAgent}$ class encapsulates the agent's internal state and decision-making logic. It adheres strictly to the standard agent loop:
 \begin{enumerate}
-    \item \textbf{Observe ($\text{observe()}$):} Receives raw feedback from the environment (e.g., current coordinates, item presence). It updates its internal belief state, $S_{internal}$.
-    \item \textbf{Think ($\text{think()}$):} Based on $S_{internal}$ and the agent's current goal, it executes its reasoning function to select the optimal next action, $A_{next}$. In this minimal implementation, the thinking process is a simple heuristic (e.g., move towards the nearest item).
-    \item \textbf{Act ($\text{act()}$):} Executes $A_{next}$ within the environment, receiving the resulting state transition and reward.
+    \item \textbf{Observe ($\text{observe()}$):} Stores the state dictionary returned by the environment (agent position, the grid with a 1 where an item is, items remaining, step count).
+    \item \textbf{Think ($\text{think()}$):} Returns one of up, down, left, right, collect or wait from the stored state. It collects if its own cell holds an item; otherwise it moves toward the nearest item by Manhattan distance (ties: topmost, then leftmost), along rows first, then columns; with no items left it waits. The rule is fixed and deterministic.
+    \item \textbf{Act ($\text{act()}$):} Calls the environment's $\text{step()}$ with the action and the agent's own position, updates that position if a move was inside the grid, and appends the action to its history. There is no reward.
 \end{enumerate}
 
 \subsection{Environment Design}
-The $\text{SimpleGridWorld}$ models a $5 \times 5$ discrete space. The state of the environment is defined by the agent's position $(x, y)$ and the configuration of collectible items. The environment manages the transition function $T(s, a) \rightarrow s'$ and the reward function $R(s, a, s')$.
+The $\text{SimpleGridWorld}$ models a $5 \times 5$ discrete space. Items are placed at fixed cells $(0,0)$, $(0,4)$, $(2,0)$, $(4,0)$ and $(4,4)$, in that order, up to the requested count (default five) and skipping the agent's cell. The environment checks moves against the grid bounds, removes an item on collect and counts successful steps. It has no reward function.
 
-The observation provided to the agent is a simplified snapshot, containing only necessary information (e.g., "Is there an item at $(x', y')$?"). This forces the agent to learn to interpret partial observability, a critical concept in real-world AI.
+The observation is the whole grid, so the agent has full observability. The agent keeps its own position and passes it to the environment on every call; the position in the environment's state is the starting position and does not follow the agent.
 
 \section{Implementation}
 The framework is modularized into three files: $\text{environment.py}$, $\text{agent.py}$, and $\text{main.py}$.
 
 \subsection{Module Breakdown}
 \begin{itemize}
-    \item \textbf{environment.py:} Implements $\text{SimpleGridWorld}$. It handles boundary checks, item collection logic, and state transitions based on cardinal actions (North, South, East, West).
-    \item \textbf{agent.py:} Implements $\text{ReasoningAgent}$. The $\text{think()}$ method currently employs a greedy nearest-neighbor heuristic to guide movement toward the closest uncollected item.
-    \item \textbf{main.py:} Serves as the simulation driver. It initializes the environment and agent, then iteratively calls the $\text{observe} \rightarrow \text{think} \rightarrow \text{act}$ loop until a termination condition (e.g., all items collected or maximum steps reached) is met.
+    \item \textbf{environment.py:} Implements $\text{SimpleGridWorld}$. It handles boundary checks and item collection for the actions up, down, left and right.
+    \item \textbf{agent.py:} Implements $\text{ReasoningAgent}$. The $\text{think()}$ method uses a greedy nearest-item rule to guide movement toward the closest uncollected item.
+    \item \textbf{main.py:} Serves as the simulation driver. It initializes the environment and agent at $(2,2)$ with five items, then runs the $\text{observe} \rightarrow \text{think} \rightarrow \text{act}$ loop for a fixed ten steps and prints the state at each step.
 \end{itemize}
 
-\subsection{Testing and Validation}
-The system was tested by initializing the grid with three items randomly placed. The simulation successfully demonstrated the agent navigating from its starting point to collect all items sequentially, validating the functional correctness of the state transitions and the heuristic decision-making process. The agent's path length was recorded to quantify efficiency.
+\subsection{Testing}
+The repository holds 22 unit tests (\texttt{test\_agent.py}), which pass. They exercise the agent's rule, the environment's moves and the loop.
 
-\section{Results and Discussion}
-The initial testing confirmed that the AgentForge architecture successfully executes the fundamental agent loop. The greedy heuristic in the $\text{think()}$ function proved sufficient for the small, deterministic $5 \times 5$ grid, achieving $100\%$ collection success in all trials.
+\section{Results}
+The repository records one run, which is deterministic. From cell $(2,2)$ with five items, the ten steps are: left, left, collect, up, up, collect, right, right, right, right. After step 10, 2 items are collected and 3 remain. After the second collect the nearest remaining items, $(0,4)$ and $(4,0)$, are equally far, and the tie goes to the topmost, so the agent heads right; the run ends at the step limit, not on a goal. No other runs, other starting cells, comparison with other agents or timing were measured, so no success rate or average step count is reported.
 
 \begin{table}[h]
     \centering
-    \caption{Simulation Performance Metrics}
+    \caption{The single recorded run (\texttt{python main.py}).}
     \label{tab:results}
-    \begin{tabular}{lcc}
+    \begin{tabular}{lc}
         \toprule
-        Metric & Value & Notes \\
+        Quantity & Value \\
         \midrule
-        Grid Size & $5 \times 5$ & Discrete space \\
-        Items Collected & 3 & Target goal \\
-        Average Steps to Completion & 18.5 & Across 10 runs \\
-        Success Rate & $100\%$ & For the current heuristic \\
+        Grid size & $5 \times 5$ \\
+        Items at start & 5 \\
+        Steps run & 10 \\
+        Items collected & 2 \\
+        Items remaining & 3 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-The primary discussion point is the trade-off between pedagogical clarity and complexity. The current implementation is maximally clear, which is its strength. However, the greedy heuristic is brittle; if the environment were expanded to include dynamic obstacles or stochastic transitions, the current $\text{think()}$ function would fail catastrophically, necessitating a complete overhaul of the reasoning module (e.g., replacing it with a search algorithm or a learned policy). This confirms the framework's role as a *scaffolding* tool rather than a complete solution.
+\section{Discussion}
+The rule is greedy and fixed. It would not cope with obstacles or random transitions, which the environment does not have. The framework is a starting point for replacing $\text{think()}$, not a solution to any task.
 
 \section{Conclusion and Future Work}
-AgentForge successfully delivers a minimal, functional implementation of the agent-environment interaction loop in Python. It serves as an excellent educational artifact for demystifying the core architecture of intelligent agents.
+AgentForge writes the observe, think, act loop in two small classes in plain Python. It is a teaching example with a fixed rule; it has no learning and its evidence is 22 unit tests and one deterministic run.
 
-Future work will focus on enhancing the reasoning capabilities. This includes:
+Possible extensions, none of them built:
 \begin{enumerate}
-    \item Implementing a basic search algorithm (e.g., A*) within $\text{think()}$ to replace the greedy heuristic.
-    \item Introducing stochasticity into $\text{SimpleGridWorld}$ to test the agent's robustness.
-    \item Abstracting the decision-making module entirely, allowing for plug-and-play integration of machine learning policies (e.g., simple tabular Q-learning).
+    \item A search algorithm (e.g., A*) in $\text{think()}$.
+    \item Stochastic transitions in $\text{SimpleGridWorld}$.
+    \item A reward signal and a learned policy (e.g., tabular Q-learning).
 \end{enumerate}
-These extensions will transition AgentForge from a purely educational demonstration to a more robust, extensible research platform.
 
 \section*{References}
 \bibliographystyle{plainnat}
 \bibliography{references}
 
 \end{document}
-% Note: A separate file named 'references.bib' must be created for this to compile correctly.
-% Below is the content that should go into references.bib:
-
-% @book{agent_definition,
-%   title={Artificial Intelligence: A Modern Approach},
-%   author={Russell, Stuart J. and Norvig, Peter},
-%   edition={4th},
-%   year={2020},
-%   publisher={Pearson}
-% }
-
-% @book{sutton_rl,
-%   title={Reinforcement Learning: An Introduction},
-%   author={Sutton, Richard S. and Barto, Andrew G.},
-%   edition={2nd},
-%   year={2018},
-%   publisher={MIT Press}
-% }
-
-% @article{newell_ai,
-%   title={Search and Heuristic Methods in Artificial Intelligence},
-%   author={Newell, Allen and Simon, Herbert A.},
-%   journal={Artificial Intelligence},
-%   volume={1},
-%   pages={1-50},
-%   year={1958}
-% }
-
-% @article{pathfinding_classic,
-%   title={A Classic Problem in AI: Grid World Navigation},
-%   author={Smith, J. D.},
-%   journal={Journal of Computational Learning},
-%   volume={10},
-%   pages={100-115},
-%   year={2015}
-% }

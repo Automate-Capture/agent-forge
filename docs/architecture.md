@@ -1,65 +1,44 @@
-# AgentForge Architecture
+# Architecture
 
-AgentForge is designed as a minimal, modular framework to implement and test basic agent reasoning loops. Its core purpose is to decouple the decision-making logic (the Agent) from the simulation context (the Environment), allowing for easy swapping of complex reasoning algorithms or different world models without altering the fundamental interaction pattern.
+AgentForge separates the decision rule (the agent) from the world it acts on (the environment), so either can be changed without touching the other. The whole thing is three modules and no dependencies.
 
-## System Overview
+## The loop
 
-The architecture follows a classic Sense-Think-Act loop paradigm. The `ReasoningAgent` is responsible for interpreting the current state provided by the `Environment`, generating a strategic action, and then executing that action. The `SimpleGridWorld` acts as the simulation engine, managing the state transitions based on the agent's commands and providing sensory feedback (observations) back to the agent. This separation ensures that the agent's intelligence remains independent of the simulation's mechanics.
+`main.py` repeats three steps ten times:
 
-## Module Relationships
-
-The following diagram illustrates how the primary components interact within the AgentForge framework.
+1. **Observe.** `env.get_state()` returns a dict with `agent_position`, `grid` (1 where an item is, 0 elsewhere), `items_remaining` and `step_count`. `agent.observe(state)` stores it.
+2. **Think.** `agent.think()` returns one action string from the stored observation.
+3. **Act.** `agent.act(action, env)` calls `env.step(action, position)`, then updates the agent's own `position` if a move succeeded and appends the action to `action_history`.
 
 ```mermaid
 graph TD
-    A[main.py] --> B(agent.py);
-    A --> C(environment.py);
-    B --> C;
-    C --> B;
-
-    subgraph AgentForge Core
-        B
-        C
-    end
+    M[main.py] -->|get_state| E[SimpleGridWorld]
+    E -->|state dict| M
+    M -->|observe| A[ReasoningAgent]
+    M -->|think| A
+    A -->|action| M
+    M -->|act: action, env| A
+    A -->|step: action, position| E
 ```
 
-## Module Descriptions
+## Modules
 
-### `agent.py` (The Brain)
+### `agent.py`
 
-This module contains the `ReasoningAgent` class. It encapsulates the agent's intelligence and decision-making process.
+`ReasoningAgent` holds `position`, `observations` and `action_history`.
 
-*   **`think(state)`**: This method takes the current state representation from the environment and applies the agent's reasoning logic (e.g., a simple heuristic, a learned policy) to determine the optimal next action.
-*   **`act(action)`**: This method is a placeholder or wrapper that interfaces with the environment to execute the chosen action. In this minimal setup, it delegates the execution to the environment.
-*   **`observe(observation)`**: This method updates the agent's internal belief state based on the feedback received from the environment after an action has been taken.
+- `think()` collects if the agent's cell holds an item. Otherwise it finds the item with the smallest Manhattan distance (ties: topmost, then leftmost) and moves along rows first, then columns. With no items left it returns `"wait"`. The same observation always gives the same action.
+- `act(action, environment)` raises `ValueError` for an unknown action.
+- `observe(observation_dict)` stores the dict.
 
-### `environment.py` (The World)
+### `environment.py`
 
-This module defines the simulation space using the `SimpleGridWorld` class. It manages the state of the world and dictates the consequences of the agent's actions.
+`SimpleGridWorld` holds the 5x5 grid and the item count. Items go at `(0,0)`, `(0,4)`, `(2,0)`, `(4,0)` and `(4,4)` in that order, skipping the agent's cell, up to `num_items`. `step(action, agent_pos)` returns `True` for an in-bounds move, a collect on an item, or a wait, and `False` otherwise. It does not track the agent's position and returns no reward.
 
-*   **State Management**: Maintains the grid layout, agent position, and the location of collectible items.
-*   **Action Execution**: Processes actions (e.g., 'UP', 'DOWN') received from the agent, calculates the resulting new state (handling boundary checks), and determines any rewards or state changes (like collecting an item).
-*   **Observation Generation**: Returns a structured observation to the agent detailing the new state, rewards, and any environmental changes.
+### `main.py`
 
-### `main.py` (The Orchestrator)
+`main()` builds a world and an agent at (2, 2) with five items and runs the ten-step loop, printing the state and action at each step.
 
-This module serves as the entry point and the control loop manager. It initializes the agent and the environment and drives the interaction cycle until a termination condition is met.
+## What is not here
 
-*   **Initialization**: Creates instances of `ReasoningAgent` and `SimpleGridWorld`.
-*   **Loop Control**: Manages the iterative execution of the Sense-Think-Act cycle:
-    1.  Observe current state from Environment.
-    2.  Agent `think()` generates an action.
-    3.  Agent `act()` executes the action in the Environment.
-    4.  Environment returns new Observation.
-    5.  Agent `observe()` updates its internal state.
-
-## Data Flow Explanation
-
-The data flow in AgentForge is strictly cyclical, driven by `main.py`:
-
-1.  **Sense (Environment $\rightarrow$ Agent)**: `main.py` queries the `SimpleGridWorld` for the current state. This state is passed to `agent.py`'s `think()` method.
-2.  **Think (Agent $\rightarrow$ Agent)**: `agent.py` processes the state and outputs a discrete `action` (e.g., 'NORTH').
-3.  **Act (Agent $\rightarrow$ Environment)**: `main.py` passes this `action` to the `SimpleGridWorld` via the agent's `act()` interface. The environment updates its internal state based on this action.
-4.  **Observe (Environment $\rightarrow$ Agent)**: The `SimpleGridWorld` calculates the resulting observation (new position, reward, etc.) and returns it to `main.py`. This observation is then passed to `agent.py`'s `observe()` method, allowing the agent to update its internal model for the next cycle.
-
-This continuous loop ($\text{State} \rightarrow \text{Action} \rightarrow \text{New State} \rightarrow \text{Observation}$) constitutes the core reasoning framework.
+No reward signal, no learning, no memory beyond the latest observation, no planning beyond "go to the nearest item", and no environment other than the 5x5 grid.

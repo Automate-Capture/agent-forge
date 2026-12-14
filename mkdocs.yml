@@ -1,6 +1,6 @@
 site_name: AgentForge
 site_url: https://automate-capture.github.io/agent-forge/
-site_description: "Build minimal, ground-up intelligent agent reasoning loops in Python."
+site_description: "A teaching example of the observe, think, act loop: a fixed-rule agent collecting items on a 5x5 grid."
 site_author: Andrew Young
 repo_url: https://github.com/Automate-Capture/agent-forge
 repo_name: Automate-Capture/agent-forge
