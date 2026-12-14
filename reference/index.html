@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Build minimal, ground-up intelligent agent reasoning loops in Python.">
+        <meta name="description" content="A teaching example of the observe, think, act loop: a fixed-rule agent collecting items on a 5x5 grid.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#agentforge-api-reference" class="md-skip">
+        <a href="#api-reference" class="md-skip">
           Skip to content
         </a>
       
@@ -626,19 +626,19 @@
   <a href="#agentpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🐍 agent.py
+        agent.py
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="🐍 agent.py">
+    <nav class="md-nav" aria-label="agent.py">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#reasoningagent-class" class="md-nav__link">
+  <a href="#reasoningagentstart_position2-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ReasoningAgent Class
+        ReasoningAgent(start_position=(2, 2))
       
     </span>
   </a>
@@ -654,19 +654,19 @@
   <a href="#environmentpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🌍 environment.py
+        environment.py
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="🌍 environment.py">
+    <nav class="md-nav" aria-label="environment.py">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#simplegridworld-class" class="md-nav__link">
+  <a href="#simplegridworldagent_pos2-2-num_items5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SimpleGridWorld Class
+        SimpleGridWorld(agent_pos=(2, 2), num_items=5)
       
     </span>
   </a>
@@ -682,19 +682,19 @@
   <a href="#mainpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🚀 main.py
+        main.py
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="🚀 main.py">
+    <nav class="md-nav" aria-label="main.py">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#run_simulation-function" class="md-nav__link">
+  <a href="#main-int" class="md-nav__link">
     <span class="md-ellipsis">
       
-        run_simulation Function
+        main() -&gt; int
       
     </span>
   </a>
@@ -798,19 +798,19 @@
   <a href="#agentpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🐍 agent.py
+        agent.py
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="🐍 agent.py">
+    <nav class="md-nav" aria-label="agent.py">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#reasoningagent-class" class="md-nav__link">
+  <a href="#reasoningagentstart_position2-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ReasoningAgent Class
+        ReasoningAgent(start_position=(2, 2))
       
     </span>
   </a>
@@ -826,19 +826,19 @@
   <a href="#environmentpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🌍 environment.py
+        environment.py
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="🌍 environment.py">
+    <nav class="md-nav" aria-label="environment.py">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#simplegridworld-class" class="md-nav__link">
+  <a href="#simplegridworldagent_pos2-2-num_items5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SimpleGridWorld Class
+        SimpleGridWorld(agent_pos=(2, 2), num_items=5)
       
     </span>
   </a>
@@ -854,19 +854,19 @@
   <a href="#mainpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🚀 main.py
+        main.py
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="🚀 main.py">
+    <nav class="md-nav" aria-label="main.py">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#run_simulation-function" class="md-nav__link">
+  <a href="#main-int" class="md-nav__link">
     <span class="md-ellipsis">
       
-        run_simulation Function
+        main() -&gt; int
       
     </span>
   </a>
@@ -898,156 +898,72 @@
   
 
 
-<h1 id="agentforge-api-reference">AgentForge API Reference<a class="headerlink" href="#agentforge-api-reference" title="Permanent link">&para;</a></h1>
-<p>AgentForge is a minimal framework designed to build and test autonomous agents by separating the agent's reasoning logic from the environment simulation.</p>
-<hr />
-<h2 id="agentpy">🐍 <code>agent.py</code><a class="headerlink" href="#agentpy" title="Permanent link">&para;</a></h2>
-<p>This module contains the core logic for the intelligent agent, responsible for perceiving the environment, deciding on actions, and executing them.</p>
-<h3 id="reasoningagent-class"><code>ReasoningAgent</code> Class<a class="headerlink" href="#reasoningagent-class" title="Permanent link">&para;</a></h3>
-<p>The central class representing the agent's decision-making entity.</p>
-<p><strong>Signature:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">ReasoningAgent</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">initial_state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="c1"># Initializes the agent with a starting state representation</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="k">pass</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">think</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="sd">        Processes the current state provided by the environment and determines the next action.</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="sd">        Args:</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="sd">            state (dict): A dictionary representing the current observation from the environment.</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="sd">        Returns:</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="sd">            str: The action command to be executed (e.g., &quot;NORTH&quot;, &quot;MOVE&quot;).</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="sd">        &quot;&quot;&quot;</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="c1"># Implementation handles state parsing and policy execution</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        <span class="k">pass</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">act</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">action</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="sd">        Executes the given action within the environment context.</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="sd">        (Note: In this minimal framework, this might just pass the action to the environment handler).</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="sd">        Args:</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="sd">            action (str): The action determined by the agent&#39;s &#39;think&#39; method.</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="sd">        &quot;&quot;&quot;</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>        <span class="k">pass</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">observe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feedback</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="sd">        Updates the agent&#39;s internal state based on feedback received from the environment after an action.</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="sd">        Args:</span>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="sd">            feedback (dict): A dictionary containing observations like new position, rewards, etc.</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="sd">        &quot;&quot;&quot;</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>        <span class="k">pass</span>
-</code></pre></div></p>
-<p><strong>Example Usage:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReasoningAgent</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Initialize the agent</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">ReasoningAgent</span><span class="p">(</span><span class="n">initial_state</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">&quot;goal_found&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># Simulate a decision cycle</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">current_state</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">&quot;nearby_items&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;key&quot;</span><span class="p">]}</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">next_action</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">think</span><span class="p">(</span><span class="n">current_state</span><span class="p">)</span>  <span class="c1"># Returns &quot;NORTH&quot;</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c1"># Execute the action (handled by the main loop/environment)</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># agent.act(next_action)</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># Receive feedback after action</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">environment_feedback</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;new_position&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">&quot;reward&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">agent</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="n">environment_feedback</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h2 id="environmentpy">🌍 <code>environment.py</code><a class="headerlink" href="#environmentpy" title="Permanent link">&para;</a></h2>
-<p>This module defines the simulated world in which the agent operates.</p>
-<h3 id="simplegridworld-class"><code>SimpleGridWorld</code> Class<a class="headerlink" href="#simplegridworld-class" title="Permanent link">&para;</a></h3>
-<p>Represents a discrete, bounded 5x5 grid environment.</p>
-<p><strong>Signature:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">SimpleGridWorld</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="sd">        Initializes the grid world.</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="sd">        Args:</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="sd">            size (int): The dimension of the square grid (e.g., 5 for 5x5).</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="sd">        &quot;&quot;&quot;</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">pass</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_initial_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="sd">        Returns the starting state representation for the agent.</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="sd">        Returns:</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="sd">            dict: The initial state dictionary.</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="sd">        &quot;&quot;&quot;</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="k">pass</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">action</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">current_state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="sd">        Executes an action in the environment and calculates the resulting state and feedback.</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="sd">        Args:</span>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="sd">            action (str): The action taken by the agent (e.g., &quot;NORTH&quot;, &quot;SOUTH&quot;).</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="sd">            current_state (dict): The agent&#39;s current state.</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="sd">        Returns:</span>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="sd">            tuple[dict, dict]: A tuple containing (new_state, feedback).</span>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="sd">        &quot;&quot;&quot;</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        <span class="c1"># Handles boundary checks and state transitions</span>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>        <span class="k">pass</span>
-</code></pre></div></p>
-<p><strong>Example Usage:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">environment</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleGridWorld</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Initialize the environment</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">world</span> <span class="o">=</span> <span class="n">SimpleGridWorld</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># Get the starting point</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">initial_state</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">get_initial_state</span><span class="p">()</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Starting State: </span><span class="si">{</span><span class="n">initial_state</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1"># Simulate an action (assuming the agent decided to move NORTH)</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">action_to_take</span> <span class="o">=</span> <span class="s2">&quot;NORTH&quot;</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">new_state</span><span class="p">,</span> <span class="n">feedback</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">action_to_take</span><span class="p">,</span> <span class="n">initial_state</span><span class="p">)</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;New State: </span><span class="si">{</span><span class="n">new_state</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Feedback Received: </span><span class="si">{</span><span class="n">feedback</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h2 id="mainpy">🚀 <code>main.py</code><a class="headerlink" href="#mainpy" title="Permanent link">&para;</a></h2>
-<p>This module serves as the entry point and orchestrator, managing the interaction loop between the agent and the environment.</p>
-<h3 id="run_simulation-function"><code>run_simulation</code> Function<a class="headerlink" href="#run_simulation-function" title="Permanent link">&para;</a></h3>
-<p>The primary function that executes the agent-environment interaction loop.</p>
-<p><strong>Signature:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_simulation</span><span class="p">(</span><span class="n">agent</span><span class="p">:</span> <span class="n">ReasoningAgent</span><span class="p">,</span> <span class="n">environment</span><span class="p">:</span> <span class="n">SimpleGridWorld</span><span class="p">,</span> <span class="n">max_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="sd">    Runs the main agent-environment interaction loop.</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="sd">    Args:</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="sd">        agent (ReasoningAgent): The agent instance to control.</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="sd">        environment (SimpleGridWorld): The environment instance to interact with.</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="sd">        max_steps (int): The maximum number of steps the simulation should run for.</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="sd">    &quot;&quot;&quot;</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="c1"># Manages the loop: Observe -&gt; Think -&gt; Act -&gt; Observe</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">pass</span>
-</code></pre></div></p>
-<p><strong>Example Usage:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReasoningAgent</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">environment</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleGridWorld</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">main</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_simulation</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># 1. Setup</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">env</span> <span class="o">=</span> <span class="n">SimpleGridWorld</span><span class="p">()</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">ReasoningAgent</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">get_initial_state</span><span class="p">())</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="c1"># 2. Run the simulation</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;--- Starting AgentForge Simulation ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">run_simulation</span><span class="p">(</span><span class="n">agent</span><span class="p">,</span> <span class="n">env</span><span class="p">,</span> <span class="n">max_steps</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;--- Simulation Finished ---&quot;</span><span class="p">)</span>
-</code></pre></div></p>
+<h1 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<p>Everything below is in the repository root and is imported by module name (<code>from agent import ReasoningAgent</code>). The signatures are those in the code.</p>
+<h2 id="agentpy"><code>agent.py</code><a class="headerlink" href="#agentpy" title="Permanent link">&para;</a></h2>
+<h3 id="reasoningagentstart_position2-2"><code>ReasoningAgent(start_position=(2, 2))</code><a class="headerlink" href="#reasoningagentstart_position2-2" title="Permanent link">&para;</a></h3>
+<p>Places the agent at a <code>(row, col)</code> cell. Fields: <code>position</code>, <code>observations</code> (dict, empty at first) and <code>action_history</code> (list of actions taken).</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>observe(observation_dict)</code></td>
+<td>Stores the dict from <code>env.get_state()</code> in <code>self.observations</code>.</td>
+</tr>
+<tr>
+<td><code>think() -&gt; str</code></td>
+<td>Returns <code>"up"</code>, <code>"down"</code>, <code>"left"</code>, <code>"right"</code>, <code>"collect"</code> or <code>"wait"</code> from the stored observation. Needs a prior <code>observe()</code> call: with no grid stored it fails.</td>
+</tr>
+<tr>
+<td><code>act(action, environment)</code></td>
+<td>Calls <code>environment.step(action, self.position)</code>, moves <code>position</code> if a directional move succeeded, and appends the action to <code>action_history</code>. Raises <code>ValueError</code> for an unknown action.</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReasoningAgent</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">environment</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleGridWorld</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">env</span> <span class="o">=</span> <span class="n">SimpleGridWorld</span><span class="p">(</span><span class="n">agent_pos</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">num_items</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">ReasoningAgent</span><span class="p">(</span><span class="n">start_position</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">agent</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">get_state</span><span class="p">())</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">think</span><span class="p">())</span>          <span class="c1"># left</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">agent</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">position</span><span class="p">)</span>         <span class="c1"># (2, 1)</span>
+</code></pre></div>
+<h2 id="environmentpy"><code>environment.py</code><a class="headerlink" href="#environmentpy" title="Permanent link">&para;</a></h2>
+<h3 id="simplegridworldagent_pos2-2-num_items5"><code>SimpleGridWorld(agent_pos=(2, 2), num_items=5)</code><a class="headerlink" href="#simplegridworldagent_pos2-2-num_items5" title="Permanent link">&para;</a></h3>
+<p>A 5x5 grid. Items are placed at <code>(0,0)</code>, <code>(0,4)</code>, <code>(2,0)</code>, <code>(4,0)</code>, <code>(4,4)</code> in that order, skipping <code>agent_pos</code>, up to <code>num_items</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>step(action, agent_pos) -&gt; bool</code></td>
+<td><code>True</code> if the action worked (in-bounds move, collect on an item, or wait), <code>False</code> otherwise. Each success adds one to <code>step_count</code>. A collect removes the item and lowers the item count.</td>
+</tr>
+<tr>
+<td><code>get_state() -&gt; dict</code></td>
+<td><code>agent_position</code> (the position given at construction, not the agent's current one), <code>grid</code> (1 where an item is), <code>items_remaining</code>, <code>step_count</code>.</td>
+</tr>
+<tr>
+<td><code>is_valid_position(pos) -&gt; bool</code></td>
+<td>Whether <code>pos</code> is inside the 5x5 grid.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mainpy"><code>main.py</code><a class="headerlink" href="#mainpy" title="Permanent link">&para;</a></h2>
+<h3 id="main-int"><code>main() -&gt; int</code><a class="headerlink" href="#main-int" title="Permanent link">&para;</a></h3>
+<p>Runs the ten-step loop described in <a href="../getting-started/quick-start/">Quick Start</a>, prints each state and action, and returns 0. It takes no arguments. Run it with <code>python main.py</code>.</p>
 
 
 

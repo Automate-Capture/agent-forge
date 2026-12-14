@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Build minimal, ground-up intelligent agent reasoning loops in Python.">
+        <meta name="description" content="A teaching example of the observe, think, act loop: a fixed-rule agent collecting items on a 5x5 grid.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#agentforge-architecture" class="md-skip">
+        <a href="#architecture" class="md-skip">
           Skip to content
         </a>
       
@@ -596,10 +596,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#system-overview" class="md-nav__link">
+  <a href="#the-loop" class="md-nav__link">
     <span class="md-ellipsis">
       
-        System Overview
+        The loop
       
     </span>
   </a>
@@ -607,33 +607,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#module-relationships" class="md-nav__link">
+  <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Relationships
+        Modules
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#module-descriptions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Module Descriptions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Module Descriptions">
+    <nav class="md-nav" aria-label="Modules">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#agentpy-the-brain" class="md-nav__link">
+  <a href="#agentpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        agent.py (The Brain)
+        agent.py
       
     </span>
   </a>
@@ -641,10 +630,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#environmentpy-the-world" class="md-nav__link">
+  <a href="#environmentpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        environment.py (The World)
+        environment.py
       
     </span>
   </a>
@@ -652,10 +641,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#mainpy-the-orchestrator" class="md-nav__link">
+  <a href="#mainpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        main.py (The Orchestrator)
+        main.py
       
     </span>
   </a>
@@ -668,10 +657,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-flow-explanation" class="md-nav__link">
+  <a href="#what-is-not-here" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data Flow Explanation
+        What is not here
       
     </span>
   </a>
@@ -794,10 +783,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#system-overview" class="md-nav__link">
+  <a href="#the-loop" class="md-nav__link">
     <span class="md-ellipsis">
       
-        System Overview
+        The loop
       
     </span>
   </a>
@@ -805,33 +794,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#module-relationships" class="md-nav__link">
+  <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Relationships
+        Modules
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#module-descriptions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Module Descriptions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Module Descriptions">
+    <nav class="md-nav" aria-label="Modules">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#agentpy-the-brain" class="md-nav__link">
+  <a href="#agentpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        agent.py (The Brain)
+        agent.py
       
     </span>
   </a>
@@ -839,10 +817,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#environmentpy-the-world" class="md-nav__link">
+  <a href="#environmentpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        environment.py (The World)
+        environment.py
       
     </span>
   </a>
@@ -850,10 +828,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#mainpy-the-orchestrator" class="md-nav__link">
+  <a href="#mainpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        main.py (The Orchestrator)
+        main.py
       
     </span>
   </a>
@@ -866,10 +844,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-flow-explanation" class="md-nav__link">
+  <a href="#what-is-not-here" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data Flow Explanation
+        What is not here
       
     </span>
   </a>
@@ -896,59 +874,37 @@
   
 
 
-<h1 id="agentforge-architecture">AgentForge Architecture<a class="headerlink" href="#agentforge-architecture" title="Permanent link">&para;</a></h1>
-<p>AgentForge is designed as a minimal, modular framework to implement and test basic agent reasoning loops. Its core purpose is to decouple the decision-making logic (the Agent) from the simulation context (the Environment), allowing for easy swapping of complex reasoning algorithms or different world models without altering the fundamental interaction pattern.</p>
-<h2 id="system-overview">System Overview<a class="headerlink" href="#system-overview" title="Permanent link">&para;</a></h2>
-<p>The architecture follows a classic Sense-Think-Act loop paradigm. The <code>ReasoningAgent</code> is responsible for interpreting the current state provided by the <code>Environment</code>, generating a strategic action, and then executing that action. The <code>SimpleGridWorld</code> acts as the simulation engine, managing the state transitions based on the agent's commands and providing sensory feedback (observations) back to the agent. This separation ensures that the agent's intelligence remains independent of the simulation's mechanics.</p>
-<h2 id="module-relationships">Module Relationships<a class="headerlink" href="#module-relationships" title="Permanent link">&para;</a></h2>
-<p>The following diagram illustrates how the primary components interact within the AgentForge framework.</p>
-<pre class="mermaid"><code>graph TD
-    A[main.py] --&gt; B(agent.py);
-    A --&gt; C(environment.py);
-    B --&gt; C;
-    C --&gt; B;
-
-    subgraph AgentForge Core
-        B
-        C
-    end</code></pre>
-<h2 id="module-descriptions">Module Descriptions<a class="headerlink" href="#module-descriptions" title="Permanent link">&para;</a></h2>
-<h3 id="agentpy-the-brain"><code>agent.py</code> (The Brain)<a class="headerlink" href="#agentpy-the-brain" title="Permanent link">&para;</a></h3>
-<p>This module contains the <code>ReasoningAgent</code> class. It encapsulates the agent's intelligence and decision-making process.</p>
-<ul>
-<li><strong><code>think(state)</code></strong>: This method takes the current state representation from the environment and applies the agent's reasoning logic (e.g., a simple heuristic, a learned policy) to determine the optimal next action.</li>
-<li><strong><code>act(action)</code></strong>: This method is a placeholder or wrapper that interfaces with the environment to execute the chosen action. In this minimal setup, it delegates the execution to the environment.</li>
-<li><strong><code>observe(observation)</code></strong>: This method updates the agent's internal belief state based on the feedback received from the environment after an action has been taken.</li>
-</ul>
-<h3 id="environmentpy-the-world"><code>environment.py</code> (The World)<a class="headerlink" href="#environmentpy-the-world" title="Permanent link">&para;</a></h3>
-<p>This module defines the simulation space using the <code>SimpleGridWorld</code> class. It manages the state of the world and dictates the consequences of the agent's actions.</p>
-<ul>
-<li><strong>State Management</strong>: Maintains the grid layout, agent position, and the location of collectible items.</li>
-<li><strong>Action Execution</strong>: Processes actions (e.g., 'UP', 'DOWN') received from the agent, calculates the resulting new state (handling boundary checks), and determines any rewards or state changes (like collecting an item).</li>
-<li><strong>Observation Generation</strong>: Returns a structured observation to the agent detailing the new state, rewards, and any environmental changes.</li>
-</ul>
-<h3 id="mainpy-the-orchestrator"><code>main.py</code> (The Orchestrator)<a class="headerlink" href="#mainpy-the-orchestrator" title="Permanent link">&para;</a></h3>
-<p>This module serves as the entry point and the control loop manager. It initializes the agent and the environment and drives the interaction cycle until a termination condition is met.</p>
-<ul>
-<li><strong>Initialization</strong>: Creates instances of <code>ReasoningAgent</code> and <code>SimpleGridWorld</code>.</li>
-<li><strong>Loop Control</strong>: Manages the iterative execution of the Sense-Think-Act cycle:<ol>
-<li>Observe current state from Environment.</li>
-<li>Agent <code>think()</code> generates an action.</li>
-<li>Agent <code>act()</code> executes the action in the Environment.</li>
-<li>Environment returns new Observation.</li>
-<li>Agent <code>observe()</code> updates its internal state.</li>
-</ol>
-</li>
-</ul>
-<h2 id="data-flow-explanation">Data Flow Explanation<a class="headerlink" href="#data-flow-explanation" title="Permanent link">&para;</a></h2>
-<p>The data flow in AgentForge is strictly cyclical, driven by <code>main.py</code>:</p>
+<h1 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h1>
+<p>AgentForge separates the decision rule (the agent) from the world it acts on (the environment), so either can be changed without touching the other. The whole thing is three modules and no dependencies.</p>
+<h2 id="the-loop">The loop<a class="headerlink" href="#the-loop" title="Permanent link">&para;</a></h2>
+<p><code>main.py</code> repeats three steps ten times:</p>
 <ol>
-<li><strong>Sense (Environment $\rightarrow$ Agent)</strong>: <code>main.py</code> queries the <code>SimpleGridWorld</code> for the current state. This state is passed to <code>agent.py</code>'s <code>think()</code> method.</li>
-<li><strong>Think (Agent $\rightarrow$ Agent)</strong>: <code>agent.py</code> processes the state and outputs a discrete <code>action</code> (e.g., 'NORTH').</li>
-<li><strong>Act (Agent $\rightarrow$ Environment)</strong>: <code>main.py</code> passes this <code>action</code> to the <code>SimpleGridWorld</code> via the agent's <code>act()</code> interface. The environment updates its internal state based on this action.</li>
-<li><strong>Observe (Environment $\rightarrow$ Agent)</strong>: The <code>SimpleGridWorld</code> calculates the resulting observation (new position, reward, etc.) and returns it to <code>main.py</code>. This observation is then passed to <code>agent.py</code>'s <code>observe()</code> method, allowing the agent to update its internal model for the next cycle.</li>
+<li><strong>Observe.</strong> <code>env.get_state()</code> returns a dict with <code>agent_position</code>, <code>grid</code> (1 where an item is, 0 elsewhere), <code>items_remaining</code> and <code>step_count</code>. <code>agent.observe(state)</code> stores it.</li>
+<li><strong>Think.</strong> <code>agent.think()</code> returns one action string from the stored observation.</li>
+<li><strong>Act.</strong> <code>agent.act(action, env)</code> calls <code>env.step(action, position)</code>, then updates the agent's own <code>position</code> if a move succeeded and appends the action to <code>action_history</code>.</li>
 </ol>
-<p>This continuous loop ($\text{State} \rightarrow \text{Action} \rightarrow \text{New State} \rightarrow \text{Observation}$) constitutes the core reasoning framework.</p>
+<pre class="mermaid"><code>graph TD
+    M[main.py] --&gt;|get_state| E[SimpleGridWorld]
+    E --&gt;|state dict| M
+    M --&gt;|observe| A[ReasoningAgent]
+    M --&gt;|think| A
+    A --&gt;|action| M
+    M --&gt;|act: action, env| A
+    A --&gt;|step: action, position| E</code></pre>
+<h2 id="modules">Modules<a class="headerlink" href="#modules" title="Permanent link">&para;</a></h2>
+<h3 id="agentpy"><code>agent.py</code><a class="headerlink" href="#agentpy" title="Permanent link">&para;</a></h3>
+<p><code>ReasoningAgent</code> holds <code>position</code>, <code>observations</code> and <code>action_history</code>.</p>
+<ul>
+<li><code>think()</code> collects if the agent's cell holds an item. Otherwise it finds the item with the smallest Manhattan distance (ties: topmost, then leftmost) and moves along rows first, then columns. With no items left it returns <code>"wait"</code>. The same observation always gives the same action.</li>
+<li><code>act(action, environment)</code> raises <code>ValueError</code> for an unknown action.</li>
+<li><code>observe(observation_dict)</code> stores the dict.</li>
+</ul>
+<h3 id="environmentpy"><code>environment.py</code><a class="headerlink" href="#environmentpy" title="Permanent link">&para;</a></h3>
+<p><code>SimpleGridWorld</code> holds the 5x5 grid and the item count. Items go at <code>(0,0)</code>, <code>(0,4)</code>, <code>(2,0)</code>, <code>(4,0)</code> and <code>(4,4)</code> in that order, skipping the agent's cell, up to <code>num_items</code>. <code>step(action, agent_pos)</code> returns <code>True</code> for an in-bounds move, a collect on an item, or a wait, and <code>False</code> otherwise. It does not track the agent's position and returns no reward.</p>
+<h3 id="mainpy"><code>main.py</code><a class="headerlink" href="#mainpy" title="Permanent link">&para;</a></h3>
+<p><code>main()</code> builds a world and an agent at (2, 2) with five items and runs the ten-step loop, printing the state and action at each step.</p>
+<h2 id="what-is-not-here">What is not here<a class="headerlink" href="#what-is-not-here" title="Permanent link">&para;</a></h2>
+<p>No reward signal, no learning, no memory beyond the latest observation, no planning beyond "go to the nearest item", and no environment other than the 5x5 grid.</p>
 
 
 

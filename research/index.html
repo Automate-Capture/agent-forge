@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Build minimal, ground-up intelligent agent reasoning loops in Python.">
+        <meta name="description" content="A teaching example of the observe, think, act loop: a fixed-rule agent collecting items on a 5x5 grid.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#research-background-agentforge-constructing-intelligent-agents-from-the-ground-up" class="md-skip">
+        <a href="#research-background" class="md-skip">
           Skip to content
         </a>
       
@@ -650,10 +650,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-research-problem-addressed" class="md-nav__link">
+  <a href="#problem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Research Problem Addressed
+        Problem
       
     </span>
   </a>
@@ -661,10 +661,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-related-work-and-existing-approaches" class="md-nav__link">
+  <a href="#what-the-code-is" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Related Work and Existing Approaches
+        What the code is
       
     </span>
   </a>
@@ -672,10 +672,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-advancement-of-the-field-pedagogical-contribution" class="md-nav__link">
+  <a href="#what-was-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Advancement of the Field (Pedagogical Contribution)
+        What was measured
       
     </span>
   </a>
@@ -683,10 +683,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-references" class="md-nav__link">
+  <a href="#possible-extensions-not-built" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. References
+        Possible extensions (not built)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
       
     </span>
   </a>
@@ -755,10 +766,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-research-problem-addressed" class="md-nav__link">
+  <a href="#problem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Research Problem Addressed
+        Problem
       
     </span>
   </a>
@@ -766,10 +777,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-related-work-and-existing-approaches" class="md-nav__link">
+  <a href="#what-the-code-is" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Related Work and Existing Approaches
+        What the code is
       
     </span>
   </a>
@@ -777,10 +788,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-advancement-of-the-field-pedagogical-contribution" class="md-nav__link">
+  <a href="#what-was-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Advancement of the Field (Pedagogical Contribution)
+        What was measured
       
     </span>
   </a>
@@ -788,10 +799,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-references" class="md-nav__link">
+  <a href="#possible-extensions-not-built" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. References
+        Possible extensions (not built)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
       
     </span>
   </a>
@@ -818,31 +840,27 @@
   
 
 
-<h1 id="research-background-agentforge-constructing-intelligent-agents-from-the-ground-up">Research Background: AgentForge - Constructing Intelligent Agents from the Ground Up<a class="headerlink" href="#research-background-agentforge-constructing-intelligent-agents-from-the-ground-up" title="Permanent link">&para;</a></h1>
-<h2 id="1-research-problem-addressed">1. Research Problem Addressed<a class="headerlink" href="#1-research-problem-addressed" title="Permanent link">&para;</a></h2>
-<p>The development and deployment of intelligent agents—systems capable of perceiving an environment, making decisions, and acting upon that environment to achieve goals—is a cornerstone of modern Artificial Intelligence (AI). While advanced, pre-packaged AI frameworks (e.g., TensorFlow, PyTorch, specialized reinforcement learning libraries) offer powerful solutions for complex, large-scale problems, they often function as black boxes. For educational purposes, rapid prototyping, or deep understanding of fundamental AI principles, these high-level abstractions obscure the core mechanics of agent design.</p>
-<p>The primary research problem addressed by AgentForge is the <strong>lack of accessible, minimal, and transparent frameworks for understanding the fundamental architecture of an intelligent agent.</strong> Specifically, there is a need for a pedagogical tool that allows practitioners to construct the core reasoning loop—the cycle of <strong>Perceive $\rightarrow$ Think $\rightarrow$ Act $\rightarrow$ Observe</strong>—without the overwhelming complexity of production-grade libraries. This implementation focuses on demystifying the agent lifecycle by providing a clean, minimal Python implementation of the agent-environment interaction paradigm.</p>
-<h2 id="2-related-work-and-existing-approaches">2. Related Work and Existing Approaches<a class="headerlink" href="#2-related-work-and-existing-approaches" title="Permanent link">&para;</a></h2>
-<p>The field of intelligent agents draws heavily from classical AI, control theory, and Reinforcement Learning (RL). Existing approaches can be broadly categorized:</p>
-<p><strong>A. High-Level AI Frameworks (Black Box Approaches):</strong>
-Modern deep RL libraries (e.g., Stable Baselines3, Ray RLlib) provide highly optimized algorithms (e.g., DQN, PPO). These tools excel at solving complex tasks but require significant domain expertise to configure, tune, and interpret. They abstract away the explicit state management and decision-making logic, making it difficult for beginners to trace <em>why</em> an agent chose a particular action.</p>
-<p><strong>B. Theoretical Models (Conceptual Approaches):</strong>
-Academic literature extensively details agent architectures (e.g., BDI models, Markov Decision Processes - MDPs). These provide the mathematical and theoretical foundation but often lack concrete, runnable code examples that map directly to a simple, interactive simulation.</p>
-<p><strong>C. Educational Simulations (Minimalist Approaches):</strong>
-Existing educational examples often use simplified environments (e.g., basic maze solvers). However, these examples frequently lack a formalized, reusable class structure that cleanly separates the agent's internal reasoning (<code>think()</code>) from the environment's execution (<code>act()</code>) and state update (<code>observe()</code>).</p>
-<p>AgentForge seeks to bridge the gap between the theoretical rigor of MDPs and the practical complexity of production frameworks by providing a <strong>minimalist, explicit implementation</strong> of the agent loop, using a simple, controllable environment (SimpleGridWorld) as the initial testbed.</p>
-<h2 id="3-advancement-of-the-field-pedagogical-contribution">3. Advancement of the Field (Pedagogical Contribution)<a class="headerlink" href="#3-advancement-of-the-field-pedagogical-contribution" title="Permanent link">&para;</a></h2>
-<p>AgentForge does not aim to solve a novel, high-complexity AI problem; rather, its contribution is <strong>pedagogical and architectural</strong>. It advances the understanding of agent design by:</p>
-<ol>
-<li><strong>Enforcing Architectural Clarity:</strong> By strictly defining the <code>ReasoningAgent</code> class with discrete <code>think()</code>, <code>act()</code>, and <code>observe()</code> methods, the framework forces the developer to explicitly model the agent's cognitive cycle. This contrasts with monolithic function calls often found in high-level RL wrappers.</li>
-<li><strong>Providing a Minimal Viable Agent (MVA):</strong> The implementation serves as a Minimal Viable Agent (MVA) framework. It is intentionally stripped down to its core components—a state representation, a decision function, and an interaction mechanism—allowing learners to focus solely on the <em>logic</em> of intelligence rather than the <em>engineering</em> of a complex system.</li>
-<li><strong>Foundation for Extension:</strong> The modular design of <code>agent.py</code> and <code>environment.py</code> provides a robust, extensible foundation. Future work can build upon this MVA by replacing the simple state logic in <code>think()</code> with a basic lookup table, a simple neural network, or a more complex planning algorithm, demonstrating the modularity of agent design.</li>
-</ol>
-<p>In essence, AgentForge provides the <strong>"source code blueprint"</strong> for an intelligent agent, enabling researchers and students to move beyond merely <em>using</em> AI tools to actively <em>constructing</em> the fundamental components of an intelligent system.</p>
-<h2 id="4-references">4. References<a class="headerlink" href="#4-references" title="Permanent link">&para;</a></h2>
-<p>[1] Russell, S., &amp; Norvig, P. (2021). <em>Artificial Intelligence: A Modern Approach</em> (4th ed.). Pearson Education. (Standard text defining agent architectures and MDPs.)</p>
-<p>[2] Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). MIT Press. (Defines the mathematical framework underpinning agent decision-making.)</p>
-<p>[3] Wooldridge, M. (2009). <em>An Introduction to MultiAgent Systems</em>. John Wiley &amp; Sons. (Discusses the architectural separation between agents and their environments.)</p>
+<h1 id="research-background">Research Background<a class="headerlink" href="#research-background" title="Permanent link">&para;</a></h1>
+<h2 id="problem">Problem<a class="headerlink" href="#problem" title="Permanent link">&para;</a></h2>
+<p>An agent, in the textbook sense, perceives an environment, decides, and acts on it. Large reinforcement-learning libraries implement this loop at scale but hide it behind many layers, which makes it hard for a beginner to trace why an agent chose an action. AgentForge writes the loop out in a few dozen lines so each step can be read and changed.</p>
+<h2 id="what-the-code-is">What the code is<a class="headerlink" href="#what-the-code-is" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A 5x5 grid world (<code>SimpleGridWorld</code>) with items at fixed cells.</li>
+<li>An agent (<code>ReasoningAgent</code>) whose <code>think()</code> is a fixed rule: collect if standing on an item, otherwise move toward the nearest one (Manhattan distance, ties broken topmost then leftmost, rows before columns).</li>
+<li>A ten-step driver (<code>main.py</code>).</li>
+</ul>
+<p>The contribution is explanatory, not algorithmic. There is no learning, no reward signal, no language model and no planning beyond the nearest-item rule.</p>
+<h2 id="what-was-measured">What was measured<a class="headerlink" href="#what-was-measured" title="Permanent link">&para;</a></h2>
+<p>Only the 22 unit tests in <code>test_agent.py</code>. One run of <code>main.py</code> from cell (2, 2) with five items takes the actions <code>left, left, collect, up, up, collect, right, right, right, right</code> and leaves 3 of 5 items after ten steps. No benchmark, comparison with other frameworks, or multi-run study is recorded in the repository.</p>
+<h2 id="possible-extensions-not-built">Possible extensions (not built)<a class="headerlink" href="#possible-extensions-not-built" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Replace <code>think()</code> with a search algorithm or a learned policy.</li>
+<li>Add a reward signal and a second environment.</li>
+<li>Add stochastic transitions.</li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p>[1] Russell, S., &amp; Norvig, P. (2020). <em>Artificial Intelligence: A Modern Approach</em> (4th ed.). Pearson.</p>
+<p>[2] Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). MIT Press.</p>
 
 
 
